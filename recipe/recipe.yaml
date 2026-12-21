@@ -1,0 +1,49 @@
+schema_version: 1
+
+context:
+  version: "3.3.7"
+
+package:
+  name: xlsxwriter
+  version: ${{ version }}
+
+source:
+  url: https://files.pythonhosted.org/packages/source/x/xlsxwriter/xlsxwriter-${{ version }}.tar.gz
+  sha256: 2ccfa028fba09a864806f78894f3b225fe8691cf7cdad01c377fbefffafab97e
+
+build:
+  noarch: python
+  number: 0
+  script: ${{ PYTHON }} -m pip install . -vv
+
+requirements:
+  host:
+    - python ${{ python_min }}.*
+    - pip
+    - setuptools >=77
+  run:
+    - python >=${{ python_min }}
+
+tests:
+  - python:
+      imports:
+        - xlsxwriter
+      pip_check: true
+      python_version:
+        - ${{ python_min }}.*
+        - '*'
+
+about:
+  homepage: https://xlsxwriter.readthedocs.io/
+  license: BSD-2-Clause
+  license_file: LICENSE.txt
+  summary: A Python module for creating Excel XLSX files
+  description: |
+    XlsxWriter is a Python module that can be used to write text, numbers, formulas
+    and hyperlinks to multiple worksheets in an Excel 2007+ XLSX file.
+  repository: https://github.com/jmcnamara/XlsxWriter
+  documentation: https://xlsxwriter.readthedocs.io/
+
+extra:
+  recipe-maintainers:
+    - nehaljwani
