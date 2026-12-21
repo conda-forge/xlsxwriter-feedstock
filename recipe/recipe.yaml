@@ -1,7 +1,7 @@
 schema_version: 1
 
 context:
-  version: "3.2.9"
+  version: "3.3.7"
 
 package:
   name: xlsxwriter
@@ -9,7 +9,7 @@ package:
 
 source:
   url: https://files.pythonhosted.org/packages/source/x/xlsxwriter/xlsxwriter-${{ version }}.tar.gz
-  sha256: 254b1c37a368c444eac6e2f867405cc9e461b0ed97a3233b2ac1e574efb4140c
+  sha256: 2ccfa028fba09a864806f78894f3b225fe8691cf7cdad01c377fbefffafab97e
 
 build:
   noarch: python
@@ -20,7 +20,7 @@ requirements:
   host:
     - python ${{ python_min }}.*
     - pip
-    - setuptools
+    - setuptools >=77
   run:
     - python >=${{ python_min }}
 
